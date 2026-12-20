@@ -1,0 +1,40 @@
+$ lake env lean --version
+Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+exit code 0
+
+$ lake build
+Build completed successfully (1114 jobs).
+exit code 0
+
+$ lake env lean Hats.lean
+exit code 0
+
+$ lake env lean Audit.lean
+'Hats.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hats.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hats.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hats.seven_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hats.even_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hats.everyone_speaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hats.eight_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+
+$ lake env leanchecker Hats
+exit code 0
+
+$ python3 --version
+Python 3.12.10
+exit code 0
+
+$ python3 verify.py | diff - results.txt
+exit code 0
+
+SHA-256
+38494af866764993ba133492408e5d2e9989be59f60e34f4dfd2fee5b6417fe0  Hats.lean
+9320a7fbfd1abce353a9ac7639ac49f876b89ff0e726f868d537aa1d5ab1a6f3  Audit.lean
+87b740c7fdfebc3799b4b95c529ae5ce590df82ca7399e3404ac19a44c83a95a  lakefile.toml
+dadca75bb5efa0ccce6c850c03f5ddc9c54a4f69aa0ec1232871ae34e67534c2  lake-manifest.json
+db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028  lean-toolchain
+02e3a1d03062b1a03e4c3716fe5e881ce7c469db15d8efcc5883b60eb7ea7c28  verify.py
+7ff71d100a95859c976eef70fd14b133a03e839dd7e1d30b23f36ae197f95286  results.txt
+8af229356b4daa0d237b4679fc961432d911828e8369a0e83552c9a44574663b  seven-hats.pdf
